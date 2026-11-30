@@ -53,7 +53,11 @@ def run() -> int:
         print("已取消。")
         return 1
 
-    gemini_key = _ask("Gemini API key（可留空，之後再補）").strip()
+    groq_key = _ask("Groq API key（大腦主要用這個，可留空之後再補）").strip()
+    if groq_key:
+        print("已收到 Groq key（只會存在本機 state/secrets.json）。")
+
+    gemini_key = _ask("Gemini API key（選用備援，可留空）").strip()
     if gemini_key:
         print("已收到 Gemini key（只會存在本機 state/secrets.json）。")
 
@@ -65,7 +69,11 @@ def run() -> int:
             "threads_username": username,
         }
     )
-    # 留空就保留原本的 key，避免重新設定 Threads token 時把 Gemini 清掉。
+    # 留空就保留原本的 key，避免重新設定 Threads token 時把金鑰清掉。
+    if groq_key:
+        secrets["groq_api_key"] = groq_key
+    else:
+        secrets.setdefault("groq_api_key", "")
     if gemini_key:
         secrets["gemini_api_key"] = gemini_key
     else:

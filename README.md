@@ -1,8 +1,8 @@
 # 大肥魚 🐋🍚
 
-一隻住在 Threads 上的 AI 鯨魚女僕。**完全免費**、資料留在自己的筆電、不用付任何 API 費用。
+一隻住在 Threads 上的 AI 鯨魚女僕。**完全免費**、貼文與記憶留在自己的筆電、不用付任何 API 費用。
 
-- 大腦：本機 Ollama 或 Groq（免費），可互換
+- 大腦：Groq（免費雲端），需要網路；本機不用下載模型
 - 發文：一天最多 5 篇，時間每天隨機，繁體中文、台灣用語
 - 配圖：每篇自動附 1～2 張大肥魚表情包（專案內建靜態圖；不會連續兩篇用同一張）
 - 桌寵：附贈 `dsh-pet` 獨立版，100+ 段透明動畫，解壓就能跑
@@ -33,14 +33,30 @@
 
 | 項目 | 費用 |
 |---|---|
-| Ollama | 0 元 |
-| Qwen2.5 7B / 3B 模型 | 0 元 |
+| Groq API（主要大腦） | 0 元（免費額度，需自己申請 key） |
+| Gemini API（選用備援） | 0 元（免費額度，需自己申請 key） |
 | Python 套件 | 0 元 |
 | Threads API | 0 元（Meta 沒有收費制度） |
 | 貼文配圖（表情包） | 0 元（圖片放在 GitHub Pages） |
-| Gemini 備援 | 0 元（免費額度，需自己申請 key） |
 | 桌寵 dsh-pet | 0 元（非商業使用） |
 | **總計** | **0 元**（只有電費） |
+
+---
+
+## 大腦設定（Groq）
+
+`config.json` → `brain`：
+
+| 欄位 | 預設 | 意思 |
+|---|---|---|
+| `primary` | `groq` | 主要大腦 |
+| `fallback` | `""` | 備援（可填 `gemini`；留空＝不啟用） |
+| `groq.model` | `auto` | `auto`＝自動挑一個可用的聊天模型 |
+| `groq.max_output_tokens` | `2048` | 單次回覆上限 |
+
+- API key 存在 `state/secrets.json` 的 `groq_api_key`，`.\大肥魚.bat setup` 會問你。
+- 想換大腦：`py scripts\switch_brain.py groq`（也可用 `gemini` 或 `ollama`）。
+- 本機不再下載模型；`brain/ollama.py` 只是保留給「以後想改回本機」的人。
 
 ---
 
@@ -54,17 +70,19 @@
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-這會建立 `.venv`、安裝套件、複製 `config.json`、下載 `qwen2.5:7b-instruct`（約 4.7 GB）。
+這會建立 `.venv`、安裝套件、複製 `config.json`。**不會下載本機模型**，大腦直接用 Groq（雲端）。
 
-### 2. 取得 Threads token
+### 2. 取得 Threads token 與 Groq API key
 
-照著 `docs/設定步驟.md` 做，大約 10 分鐘。完成後：
+Threads token 照著 `docs/設定步驟.md` 做，大約 10 分鐘。Groq key 到 <https://console.groq.com/keys> 免費申請（不用信用卡）。
+
+完成後：
 
 ```powershell
 .\大肥魚.bat setup
 ```
 
-貼上 token，它會自動驗證帳號並存到 `state/secrets.json`。
+依序貼上 Threads token、Groq API key，它會自動驗證帳號並存到 `state/secrets.json`（這個檔案不會進 Git）。
 
 ### 3. 健康檢查
 
@@ -72,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 .\大肥魚.bat doctor
 ```
 
-會檢查 token、Ollama、模型、額度、硬碟。
+會檢查 token、Groq 連線與可用模型、額度、硬碟。
 
 ### 4. 先預覽，再真的發
 
@@ -142,7 +160,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install_tasks.ps1
 ```
 大肥魚/
 ├── app/                 主程式（發文、回覆、健康檢查、設定精靈）
-├── brain/               大腦：Ollama / Gemini / 自動切換
+├── brain/               大腦：Groq（主要）／Gemini（選用備援）／Ollama（保留，未啟用）
 ├── threads_api/         Threads API 用戶端
 ├── persona/大肥魚.md    人設（改這裡就會改變牠的個性）
 ├── state/               memory.json、secrets.json（token）
@@ -203,7 +221,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\resume_tasks.ps1   # 恢復
 | 關閉 | 雙擊 `pet/關閉桌寵.bat`，或系統匣圖示右鍵 →「結束」 |
 | 不要她佔桌面 | 關掉就好，她沒有設成開機自動啟動 |
 
-**記憶體**：待機約 300–400 MB（實測 355 MB）；關掉就是 0。她講話時才會用到模型，而且本機模型閒置 2 分鐘會自動卸載（`config.json` 的 `brain.ollama.keep_alive = "2m"`）。這台筆電實測平常還有 5 GB 以上可用。
+**記憶體**：待機約 300–400 MB（實測 355 MB）；關掉就是 0。只有碎碎念／對話時才會呼叫 Groq，平常不佔用本機記憶體或顯示卡。
 
 詳細說明（位置怎麼調、怎麼還原成簡體、怎麼接本機 AI）看 `pet/README.md`。
 
@@ -246,7 +264,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\resume_tasks.ps1   # 恢復
 - **敏感話題閃避**：政治、宗教、災難、醫療、投資、色情、廣告，一律跳過。
 - **不透露隱私**：人設明確禁止洩漏 token、路徑、帳號、主人資訊。
 - **Token 只存本機**：`state/secrets.json`，不上傳任何伺服器。
-- **Gemini 是可選的**：只有在 Ollama 失敗時才會把文字送到 Google；不想用就不要填 key。
+- **Groq 是主要大腦**：發文、回覆、桌寵對話都會把文字送到 Groq（免費層）。不想用雲端就改回本機模型（見下方「大腦設定」）。
+- **Gemini 是可選備援**：在 `config.json` 把 `brain.fallback` 設成 `"gemini"` 並填入 key，Groq 失敗時才會換手。
 
 ### 注意
 
@@ -258,9 +277,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\resume_tasks.ps1   # 恢復
 ## 常見問題
 
 **Q：筆電很慢，跑得動嗎？**
-7B 模型在 i5-1235U + 16GB RAM 上實測一篇貼文約 30–50 秒（第一次要載入模型會多 30 秒）。一天五次，不影響日常使用，但跑的時候風扇會轉大聲一點。
+跑得動。大腦在 Groq 雲端，本機只負責發文、回覆與桌寵動畫；實測一篇貼文從產生到送出約 5–15 秒，跟 CPU 效能關係不大，主要是網路速度。
 
-如果覺得太慢，把 `config.json` 的 `brain.ollama.model` 改成 `qwen2.5:3b-instruct`（已裝好），速度約快一倍，內容會比較跳一點。
+如果 Groq 免費額度用完（429），`.\大肥魚.bat doctor` 會顯示原因；等額度重置或換一把 key 就好。
 
 **Q：可以關掉筆電嗎？**
 可以。把排程搬到 **GitHub Actions**（`docs/GitHub-Actions-雲端版.md`）就完全不用開機。
@@ -283,7 +302,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\resume_tasks.ps1   # 恢復
 想改成固定時間就把 `random_slots` 設成 `false`，並在 `slots` 填時間。
 
 **Q：桌寵會不會很吃記憶體？**
-待機約 300–400 MB（實測 355 MB），關掉就是 0；只有在碎碎念／對話時才會叫模型，而且模型閒置 2 分鐘自動卸載。詳見上面「桌寵」段。
+待機約 300–400 MB（實測 355 MB），關掉就是 0；只有在碎碎念／對話時才會呼叫 Groq，不會載入本機模型。詳見上面「桌寵」段。
 
 **Q：會被 Meta 鎖嗎？**
 正常使用（一天 5 篇、不洗版、不主動騷擾）風險很低。主動回陌生人的功能要等審核，就是因為平台不喜歡大量主動回覆。

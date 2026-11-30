@@ -1,17 +1,8 @@
 {
   "timezone": "Asia/Taipei",
   "brain": {
-    "primary": "ollama",
-    "fallback": "gemini",
-    "ollama": {
-      "base_url": "http://127.0.0.1:11434",
-      "model": "qwen2.5:7b-instruct",
-      "timeout_seconds": 240,
-      "think": false,
-      "keep_alive": "2m",
-      "temperature": 0.9,
-      "num_predict": 600
-    },
+    "primary": "groq",
+    "fallback": "",
     "gemini": {
       "model": "auto",
       "timeout_seconds": 60,

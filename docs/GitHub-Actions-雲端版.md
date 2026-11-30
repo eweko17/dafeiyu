@@ -22,9 +22,9 @@
 
 1. **GitHub 帳號**（免費）：https://github.com/signup
 2. **Threads token**：照 `docs/設定步驟.md` 產生
-3. **雲端大腦的 API key**（雲端沒有 Ollama，兩個至少要有一個）：
-   - **Gemini**（建議先試）：https://aistudio.google.com/apikey
-   - **Groq**（Gemini 不能用時的備案，完全免費）：https://console.groq.com/keys
+3. **雲端大腦的 API key**（至少一個，建議 Groq）：
+   - **Groq**（主要大腦，完全免費）：https://console.groq.com/keys
+   - **Gemini**（選用備援）：https://aistudio.google.com/apikey
 
 ---
 

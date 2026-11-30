@@ -14,7 +14,9 @@ from threads_api import make_client
 from . import config as config_mod
 from . import logging_setup, persona, state
 from .console import setup_console
+from . import comfort as comfort_mod
 from . import discover as discover_mod
+from . import news as news_mod
 from . import post as post_mod
 from . import replies as replies_mod
 from .doctor import run as doctor_run
@@ -46,6 +48,44 @@ def cmd_post(args: argparse.Namespace) -> int:
         return 0
     else:
         print(f"已發文：{result.get('id')}")
+    return 0
+
+
+def cmd_news(args: argparse.Namespace) -> int:
+    cfg, secrets = _load()
+    result = news_mod.create_news_post(cfg, secrets, dry_run=args.dry_run)
+
+    if result.get("dry_run"):
+        candidate = result.get("candidate") or {}
+        print("\n--- 時事預覽（沒有發出去）---\n")
+        print(f"[標題] {candidate.get('title')}")
+        print(f"[來源] {candidate.get('source')}")
+        print(f"[分類] {candidate.get('category')}")
+        print(f"[連結] {candidate.get('url')}")
+        print(
+            f"[候選數] {result.get('candidate_count')}"
+            f" / provider: {result.get('provider')}"
+        )
+        print("\n" + str(result.get("text") or ""))
+        try:
+            comfort_result = comfort_mod.check(cfg)
+        except Exception as exc:  # noqa: BLE001
+            print(f"\n[安慰文檢查] 失敗：{exc}")
+        else:
+            print(f"\n[安慰文檢查] {comfort_result.get('summary')}")
+            if comfort_result.get("would_post"):
+                print(str(comfort_result.get("text") or ""))
+        return 0
+
+    if result.get("skipped"):
+        reason = str(result.get("reason"))
+        print(f"沒有發文：{reason}")
+        if reason.startswith("生成失敗") or reason.startswith("threads_error"):
+            return 1
+        return 0
+
+    print(f"已發文：{result.get('id')}")
+    print(str(result.get("text") or ""))
     return 0
 
 
@@ -105,6 +145,23 @@ def _parse_hhmm(text: Any) -> int | None:
     if not (0 <= hour <= 23 and 0 <= minute <= 59):
         return None
     return hour * 60 + minute
+
+
+def _nearest_slot(slots: list[str], target: str = "14:30") -> int | None:
+    """回傳最接近 target 的時段編號（1 開始）；同時距離一樣選前面的。"""
+    target_minutes = _parse_hhmm(target)
+    if target_minutes is None:
+        return None
+
+    best: tuple[tuple[int, int], int] | None = None
+    for index, hhmm in enumerate(slots, start=1):
+        minutes = _parse_hhmm(hhmm)
+        if minutes is None:
+            continue
+        key = (abs(minutes - target_minutes), index)
+        if best is None or key < best[0]:
+            best = (key, index)
+    return best[1] if best else None
 
 
 def _random_slots(cfg: dict[str, Any], count: int, day: str) -> list[str]:
@@ -231,6 +288,53 @@ def _due_slot(
     return None
 
 
+def _run_special(
+    cfg: dict[str, Any],
+    secrets: dict[str, Any],
+    now: datetime,
+    slots: list[str],
+    slot: int,
+) -> dict[str, Any] | None:
+    """只有「今天最接近 14:30 的那個時段」才換成特殊文。"""
+    if slot != _nearest_slot(slots):
+        return None
+
+    weekday = now.weekday()  # 一=0、三=2、五=4
+
+    # 安慰文優先，沒有大事才發時事。
+    try:
+        comfort_result = comfort_mod.maybe_post(cfg, secrets)
+        if comfort_result.get("posted"):
+            return {
+                "posted": True,
+                "kind": "comfort",
+                "id": comfort_result.get("id"),
+                "text": comfort_result.get("text", ""),
+            }
+    except Exception as exc:  # noqa: BLE001
+        log.warning("安慰文檢查失敗：%s", exc)
+
+    if weekday in (0, 2, 4):
+        try:
+            news_result = news_mod.create_news_post(cfg, secrets)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("時事發文失敗：%s", exc)
+            return {"posted": False, "reason": f"news_error: {exc}"}
+        if news_result.get("id"):
+            return {
+                "posted": True,
+                "kind": "news",
+                "id": news_result.get("id"),
+                "text": news_result.get("text", ""),
+            }
+        return {
+            "posted": False,
+            "reason": str(news_result.get("reason") or "no_news"),
+        }
+
+    return {"posted": False, "reason": "no_special"}
+
+
 def cmd_auto(_: argparse.Namespace) -> int:
     """雲端排程用：時間到了就發文，順便回覆留言。"""
     cfg, secrets = _load()
@@ -243,25 +347,33 @@ def cmd_auto(_: argparse.Namespace) -> int:
     rc = 0
     slot = _due_slot(cfg, data, now, slots)
     if slot is not None:
+        special_slot = _nearest_slot(slots)
+        note = "（特殊時段）" if slot == special_slot else ""
         print(
-            f"現在 {now:%H:%M}，輪到第 {slot} 篇（今天已發 {posted}/{max_per_day}；"
+            f"現在 {now:%H:%M}，輪到第 {slot} 篇{note}（今天已發 {posted}/{max_per_day}；"
             f"今日排程 {'、'.join(slots)}）。"
         )
         # 先記下來，避免同一時段在 40 分鐘內被每一輪重複觸發。
         _mark_slot(now, slot, slots)
-        result = post_mod.create_post(cfg, secrets, slot=slot)
-        if result.get("dry_run"):
-            print(result.get("text", ""))
-        elif result.get("skipped"):
-            reason = str(result.get("reason"))
-            print(f"沒有發文：{reason}")
-            if reason not in ("disabled", "daily_limit"):
-                # 生成失敗、內容不合格、Threads 出錯 → 放回去，
-                # 下一輪（還在 40 分鐘時間窗內）再試一次。
-                _mark_slot(now, slot, slots, fired=False)
-                rc = 1
+        special = _run_special(cfg, secrets, now, slots, slot)
+        if special and special.get("posted"):
+            print(f"已發文（{special.get('kind')}）：{special.get('id')}")
         else:
-            print(f"已發文：{result.get('id')}")
+            if special and special.get("reason"):
+                print(f"特殊文先跳過：{special.get('reason')}")
+            result = post_mod.create_post(cfg, secrets, slot=slot)
+            if result.get("dry_run"):
+                print(result.get("text", ""))
+            elif result.get("skipped"):
+                reason = str(result.get("reason"))
+                print(f"沒有發文：{reason}")
+                if reason not in ("disabled", "daily_limit"):
+                    # 生成失敗、內容不合格、Threads 出錯 → 放回去，
+                    # 下一輪（還在 40 分鐘時間窗內）再試一次。
+                    _mark_slot(now, slot, slots, fired=False)
+                    rc = 1
+            else:
+                print(f"已發文：{result.get('id')}")
     else:
         print(f"現在 {now:%H:%M}，不是發文時間（今天已發 {posted}/{max_per_day}）。")
 
@@ -333,7 +445,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("-v", "--verbose", action="store_true")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("setup", help="設定 Threads token 與 Gemini key")
+    sub.add_parser("setup", help="設定 Threads token 與 Groq／Gemini key")
     sub.add_parser("doctor", help="健康檢查")
     sub.add_parser("status", help="看今天的進度")
     sub.add_parser("people", help="看大肥魚記得哪些人")
@@ -342,6 +454,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_post = sub.add_parser("post", help="發一篇貼文")
     p_post.add_argument("--dry-run", action="store_true", help="只生成，不發佈")
     p_post.add_argument("--slot", type=int, default=None, help="排程槽位（僅記錄用）")
+
+    p_news = sub.add_parser("news", help="發一篇時事")
+    p_news.add_argument("--dry-run", action="store_true", help="只生成，不發佈")
 
     p_reply = sub.add_parser("replies", help="回覆自己貼文底下的新留言")
     p_reply.add_argument("--dry-run", action="store_true")
@@ -377,6 +492,8 @@ def main(argv: list[str] | None = None) -> int:
             return doctor_run()
         if args.command == "post":
             return cmd_post(args)
+        if args.command == "news":
+            return cmd_news(args)
         if args.command == "replies":
             return cmd_replies(args)
         if args.command == "discover":

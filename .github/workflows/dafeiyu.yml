@@ -25,6 +25,8 @@ on:
           - replies
           - discover
           - discover-dry
+          - news
+          - news-dry-run
 
 permissions:
   contents: write
@@ -76,7 +78,9 @@ jobs:
         run: |
           git config user.name "大肥魚"
           git config user.email "dafeiyu@users.noreply.github.com"
-          git add state/memory.json
+          for f in state/memory.json state/news_posted.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "狀態沒有變更，不用存。"
             exit 0

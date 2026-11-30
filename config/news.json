@@ -1,0 +1,104 @@
+{
+  "enabled": false,
+  "weekdays": ["mon", "wed", "fri"],
+  "special_slot": "nearest_14:30",
+  "window_hours": 24,
+  "dedupe_days": 7,
+  "state_file": "state/news_posted.json",
+  "min_chars": 100,
+  "max_chars": 380,
+  "max_attempts": 2,
+  "max_candidates": 15,
+  "max_pick_attempts": 2,
+  "sources": {
+    "google_news": [
+      {
+        "category": "美食／生活",
+        "query": "美食 OR 白飯 OR 便當 OR 手搖 OR 超商"
+      },
+      {
+        "category": "科技／3C",
+        "query": "科技 OR 3C OR 手機"
+      },
+      {
+        "category": "運動",
+        "query": "運動 OR 棒球 OR 籃球"
+      },
+      {
+        "category": "寵物／動物",
+        "query": "寵物 OR 毛小孩 OR 動物"
+      },
+      {
+        "category": "遊戲／動漫",
+        "query": "遊戲 OR 動漫 OR 電玩"
+      }
+    ],
+    "fallback": [
+      {
+        "name": "中央社 科技",
+        "url": "https://feeds.feedburner.com/rsscna/technology",
+        "category": "科技／3C",
+        "strict": false
+      },
+      {
+        "name": "中央社 運動",
+        "url": "https://feeds.feedburner.com/rsscna/sport",
+        "category": "運動",
+        "strict": false
+      },
+      {
+        "name": "中央社 社會",
+        "url": "https://feeds.feedburner.com/rsscna/social",
+        "category": "生活",
+        "strict": true
+      },
+      {
+        "name": "中央社 地方",
+        "url": "https://feeds.feedburner.com/rsscna/local",
+        "category": "生活",
+        "strict": true
+      },
+      {
+        "name": "Yahoo 新聞 台灣",
+        "url": "https://tw.news.yahoo.com/rss/",
+        "category": "生活",
+        "strict": true
+      }
+    ]
+  },
+  "source_blocklist": ["香港01", "大公", "文匯", "新華", "人民日報", "央視", "中評社"],
+  "allowlist": [
+    "美食", "白飯", "便當", "手搖", "飲料", "超商", "便利商店", "新品", "小吃", "餐廳", "料理", "咖啡",
+    "科技", "3C", "手機", "電腦", "AI", "App", "軟體", "數位", "相機", "耳機",
+    "運動", "棒球", "籃球", "足球", "羽球", "比賽", "球員", "中華隊", "職棒", "職籃",
+    "寵物", "毛小孩", "動物", "貓", "狗", "獸醫", "收容", "浪浪",
+    "遊戲", "動漫", "電玩", "手遊", "主機", "動畫", "漫畫", "寶可夢"
+  ],
+  "blocklist": [
+    "政治", "選舉", "兩岸", "政黨", "總統", "市長", "立委", "議員", "罷免",
+    "災難", "地震", "颱風", "海嘯", "火災", "氣爆", "墜機", "溺水",
+    "死亡", "死傷", "罹難", "車禍", "犯罪", "槍擊", "殺人", "性侵", "輕生", "自殺",
+    "戰爭", "開戰", "飛彈", "屠殺", "恐攻",
+    "股市大跌", "崩盤", "詐騙", "個資外洩", "投資保證", "飆股",
+    "漲停", "跌停", "股價", "盤中", "財經", "投資網誌", "理財",
+    "穩定幣", "加密貨幣", "虛擬貨幣", "比特幣",
+    "醫療偏方", "偏方", "減肥藥", "壯陽", "療效",
+    "賣淫", "女優", "色情", "裸照", "約砲", "性交易", "成人影片",
+    "賭博", "運彩", "簽賭",
+    "保險", "勞保", "加保", "申報",
+    "美軍", "軍事", "國防", "攻擊", "伊朗",
+    "演習"
+  ],
+  "comfort": {
+    "enabled": true,
+    "delay_hours": [12, 48],
+    "cooldown_hours": 24,
+    "skip_weekdays": ["sat"],
+    "min_sources": 2,
+    "queries": {
+      "earthquake": "地震 規模",
+      "typhoon": "颱風 登陸 OR 陸上颱風警報",
+      "tsunami": "海嘯 警報"
+    }
+  }
+}

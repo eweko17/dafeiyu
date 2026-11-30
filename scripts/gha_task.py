@@ -31,6 +31,8 @@ MANUAL_TASKS: dict[str, list[str]] = {
     "replies": ["replies"],
     "discover": ["discover"],
     "discover-dry": ["discover", "--dry-run"],
+    "news": ["news"],
+    "news-dry-run": ["news", "--dry-run"],
     "doctor": ["doctor"],
     "dry-run": ["post", "--dry-run"],
 }

@@ -27,6 +27,8 @@ on:
           - discover-dry
           - news
           - news-dry-run
+          - affiliate
+          - affiliate-dry-run
 
 permissions:
   contents: write
@@ -78,7 +80,7 @@ jobs:
         run: |
           git config user.name "大肥魚"
           git config user.email "dafeiyu@users.noreply.github.com"
-          for f in state/memory.json state/news_posted.json; do
+          for f in state/memory.json state/news_posted.json state/affiliate_posted.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then

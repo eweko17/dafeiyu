@@ -33,6 +33,8 @@ MANUAL_TASKS: dict[str, list[str]] = {
     "discover-dry": ["discover", "--dry-run"],
     "news": ["news"],
     "news-dry-run": ["news", "--dry-run"],
+    "affiliate": ["affiliate"],
+    "affiliate-dry-run": ["affiliate", "--dry-run"],
     "doctor": ["doctor"],
     "dry-run": ["post", "--dry-run"],
 }

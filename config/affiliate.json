@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "weekday": "sat",
+  "special_slot": "nearest_14:30",
+  "max_per_week": 1,
+  "cooldown_days": 7,
+  "state_file": "state/affiliate_posted.json",
+  "hashtag": "#蝦皮分潤",
+  "banned_words": ["保證", "最便宜", "必買", "醫生推薦"],
+  "min_chars": 100,
+  "max_chars": 380,
+  "max_attempts": 2,
+  "products": []
+}

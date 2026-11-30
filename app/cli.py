@@ -14,6 +14,7 @@ from threads_api import make_client
 from . import config as config_mod
 from . import logging_setup, persona, state
 from .console import setup_console
+from . import affiliate as affiliate_mod
 from . import comfort as comfort_mod
 from . import discover as discover_mod
 from . import news as news_mod
@@ -86,6 +87,33 @@ def cmd_news(args: argparse.Namespace) -> int:
 
     print(f"已發文：{result.get('id')}")
     print(str(result.get("text") or ""))
+    return 0
+
+
+def cmd_affiliate(args: argparse.Namespace) -> int:
+    cfg, secrets = _load()
+    result = affiliate_mod.create_affiliate_post(
+        cfg, secrets, dry_run=args.dry_run
+    )
+
+    if result.get("dry_run"):
+        product = result.get("product") or {}
+        print("\n--- 分潤預覽（沒有發出去）---\n")
+        print(f"[商品] {product.get('name')}")
+        print(f"[連結] {product.get('url')}")
+        print(f"[provider] {result.get('provider')}")
+        print("\n[主文]\n" + str(result.get("text") or ""))
+        print("\n[第一則回覆]\n" + str(result.get("reply") or ""))
+        return 0
+
+    if result.get("skipped"):
+        reason = str(result.get("reason"))
+        print(f"沒有發文：{reason}")
+        if reason.startswith("生成失敗") or reason.startswith("threads_error"):
+            return 1
+        return 0
+
+    print(f"已發文：{result.get('id')}")
     return 0
 
 
@@ -299,9 +327,28 @@ def _run_special(
     if slot != _nearest_slot(slots):
         return None
 
-    weekday = now.weekday()  # 一=0、三=2、五=4
+    weekday = now.weekday()  # 一=0、三=2、五=4、六=5
 
-    # 安慰文優先，沒有大事才發時事。
+    # 週六是分潤日，安慰文跳過。
+    if weekday == 5:
+        try:
+            result = affiliate_mod.create_affiliate_post(cfg, secrets)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("分潤發文失敗：%s", exc)
+            return {"posted": False, "reason": f"affiliate_error: {exc}"}
+        if result.get("id"):
+            return {
+                "posted": True,
+                "kind": "affiliate",
+                "id": result.get("id"),
+                "text": result.get("text", ""),
+            }
+        return {
+            "posted": False,
+            "reason": str(result.get("reason") or "no_affiliate"),
+        }
+
+    # 一三五：安慰文優先，沒有大事才發時事。
     try:
         comfort_result = comfort_mod.maybe_post(cfg, secrets)
         if comfort_result.get("posted"):
@@ -458,6 +505,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_news = sub.add_parser("news", help="發一篇時事")
     p_news.add_argument("--dry-run", action="store_true", help="只生成，不發佈")
 
+    p_affiliate = sub.add_parser("affiliate", help="發一篇蝦皮分潤")
+    p_affiliate.add_argument("--dry-run", action="store_true", help="只生成，不發佈")
+
     p_reply = sub.add_parser("replies", help="回覆自己貼文底下的新留言")
     p_reply.add_argument("--dry-run", action="store_true")
     p_reply.add_argument("--limit", type=int, default=None)
@@ -494,6 +544,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_post(args)
         if args.command == "news":
             return cmd_news(args)
+        if args.command == "affiliate":
+            return cmd_affiliate(args)
         if args.command == "replies":
             return cmd_replies(args)
         if args.command == "discover":

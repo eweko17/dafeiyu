@@ -22,10 +22,22 @@
 | 回覆自己貼文底下的留言 | ✅ 現在就能用 | 免 App Review；留言串裡的下層回覆也會回 |
 | 記住來留言的人 | ✅ 現在就能用 | 記得見過幾次、說過什麼、上次回什麼 |
 | 主動回覆陌生人的公開貼文 | ⏳ 需審核 | 需要 `threads_keyword_search`；程式已寫好（`discover`），通過後把 `discover.enabled` 改 `true` 就會自動跑 |
+| 時事發文 | ⏳ 設定後啟用 | 一三五用最接近 14:30 的時段；Google News／CNA／Yahoo；純文字，來源連結放第一則回覆。見 `docs/時事與分潤.md` |
+| 大事安慰文 | ⏳ 設定後啟用 | 地震規模 ≥6.0／颱風登陸或陸上警報／海嘯警報，≥2 家來源；延遲 12–48 小時、週六不發 |
+| 蝦皮分潤 | ⏳ 等使用者給連結 | 週六最接近 14:30，一週最多 1 篇；程式不編商品、不編連結，沒有連結就不會發 |
 | 桌寵 | ✅ 現在就能用 | 獨立版，不需 DSH / Node |
 
 「主動回覆陌生人」的申請資料與步驟放在 `docs/app-review/申請-主動回覆陌生人.md`。這是免費但需要等待的流程，通過與否由 Meta 決定。
 程式已經寫好了（`discover` 指令），通過後把 `config.json` 的 `discover.enabled` 改成 `true` 就會自動跑；用法與參數見 `docs/主動回覆陌生人.md`。
+
+### 時事、安慰文與蝦皮分潤
+
+- 設定檔：`config/news.json`、`config/affiliate.json`；開關分別是 `enabled`。
+- 時事：一三五，用當天最接近 14:30 的那一篇；只發美食／生活、科技／3C、運動、寵物／動物、遊戲／動漫；純文字，來源連結放第一則回覆。
+- 安慰文：只做地震規模 ≥6.0、颱風登陸／陸上颱風警報、海嘯警報，且 ≥2 家來源；延遲 12–48 小時、冷卻 24 小時、週六不發。
+- 蝦皮分潤：週六最接近 14:30，一週最多 1 篇；`config/affiliate.json` 的 `products` 先放使用者提供的 2–3 個連結，沒有連結就不會發。
+- 去重與紀錄：`state/news_posted.json`、`state/affiliate_posted.json`。
+- 詳細設定與指令：`docs/時事與分潤.md`。
 
 ---
 
@@ -184,6 +196,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install_tasks.ps1
 .\大肥魚.bat auto                # 時間到了就發文，順便回覆（雲端排程用）
 .\大肥魚.bat post --dry-run      # 預覽一篇（含配圖，約 30–60 秒）
 .\大肥魚.bat post                # 發一篇（圖＋文）
+.\大肥魚.bat news --dry-run      # 預覽一篇時事（含安慰文檢查）
+.\大肥魚.bat news                # 發一篇時事
+.\大肥魚.bat affiliate --dry-run # 預覽一篇蝦皮分潤
+.\大肥魚.bat affiliate           # 發一篇蝦皮分潤
 .\大肥魚.bat replies --dry-run   # 預覽回覆
 .\大肥魚.bat replies             # 回覆新留言
 .\大肥魚.bat discover --dry-run  # 預覽「主動回別人貼文」（需 Meta 審核）

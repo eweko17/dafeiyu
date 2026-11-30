@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "weekdays": ["mon", "wed", "fri"],
   "special_slot": "nearest_14:30",
   "window_hours": 24,

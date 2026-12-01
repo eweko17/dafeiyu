@@ -1,5 +1,21 @@
 {
   "version": 1,
   "news": [],
-  "comfort": []
+  "comfort": [
+    {
+      "type": "earthquake",
+      "label": "地震",
+      "sources": [
+        "LINE TODAY",
+        "TEEPR 亮新聞",
+        "TVBS新聞",
+        "中央社 CNA",
+        "中時新聞網",
+        "自由時報"
+      ],
+      "event_time": "2026-11-30T04:05:00+00:00",
+      "post_id": "18094426655298659",
+      "ts": 1796107232.3511
+    }
+  ]
 }

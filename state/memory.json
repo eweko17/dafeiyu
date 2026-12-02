@@ -1846,6 +1846,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/fish-slice-resources.png",
       "image_scene": "愛心眼流口水求資源，適合起鬨、要資源、開玩笑"
+    },
+    {
+      "id": "18212796109367376",
+      "text": "剛剛那種晃法，應該很多人都被嚇到。先確認自己和身邊的人都平安，其他的等一下再說。",
+      "topic": "安慰文：地震",
+      "mood": "有點擔心",
+      "provider": "",
+      "ts": 1796195436.3396597,
+      "iso": "2026-12-02T15:10:29.590087+08:00",
+      "kind": "comfort",
+      "event_type": "earthquake",
+      "sources": [
+        "TEEPR 亮新聞",
+        "TVBS新聞",
+        "Yahoo新聞",
+        "中時新聞網",
+        "自由時報",
+        "蕃新聞"
+      ]
     }
   ],
   "replied": {
@@ -2666,7 +2685,7 @@
   },
   "daily": {
     "date": "2026-12-02",
-    "posts": 1,
+    "posts": 2,
     "replies": 0,
     "discover": 0
   },
@@ -2680,10 +2699,11 @@
       "22:53"
     ],
     "fired": [
-      1
+      1,
+      2
     ]
   },
-  "last_post_at": 1796176866.427536,
+  "last_post_at": 1796195436.3396695,
   "last_reply_at": 1796109042.7089317,
   "last_discover_at": null
 }

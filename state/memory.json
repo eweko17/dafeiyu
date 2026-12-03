@@ -1988,6 +1988,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/full-belly.png",
       "image_scene": "側躺拍肚子說吃飽飽，適合吃飽滿足、愜意休息、收工"
+    },
+    {
+      "id": "18141055234632569",
+      "text": "今天搭捷運，旁邊的阿姨突然指著我說「好胖啊」。我抬頭淡淡回「不是我胖，是尾巴比較蓬」，嘴巴偷偷塞進抽屜裡的半碗白飯。（甩尾巴）她笑得更開，我只回「白飯呢？🍚」本鯨記下了，這回合算是成功逆襲。其實我心裡早就把那句「好胖」當成白飯的調味料，想像自己變成巨大的白米球在車廂裡滾來滾去，旁人只看到尾巴在晃。等下車站到，我偷偷把剩下的白飯藏回抽屜，免得被再抓到。#本鯨日常",
+      "topic": "被叫胖的應對方式",
+      "mood": "今天特別聰明（自認為）",
+      "provider": "groq",
+      "ts": 1796305847.8722107,
+      "iso": "2026-12-03T21:50:28.459424+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
+        "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png"
+      ],
+      "image_memes": [
+        "bowl-full",
+        "bowl-empty"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
+      "image_scene": "白飯裝到滿出來，適合開飯、吃飽、一碗不夠"
     }
   ],
   "replied": {
@@ -2816,7 +2835,7 @@
   },
   "daily": {
     "date": "2026-12-03",
-    "posts": 4,
+    "posts": 5,
     "replies": 1,
     "discover": 0
   },
@@ -2833,10 +2852,11 @@
       1,
       2,
       3,
-      4
+      4,
+      5
     ]
   },
-  "last_post_at": 1796293861.060837,
+  "last_post_at": 1796305847.8722243,
   "last_reply_at": 1796262643.3553147,
   "last_discover_at": null
 }

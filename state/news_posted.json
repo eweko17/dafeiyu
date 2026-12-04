@@ -1,6 +1,17 @@
 {
   "version": 1,
-  "news": [],
+  "news": [
+    {
+      "hash": "0729c07855a606a0",
+      "title": "AI點廢成金！亞大攜手統一超商打造智慧永續校園",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAtdFZSQmc1emRnZ3dMaTJrdnRFMDdsaXMzRV92bldGdzl5Z0F4RUNBMnkwbmFkX0FSeml4V20xdk9OMU5jeXkxOGF6Ymt2cEhya3gtMmVfOXBGWFQ5WjhaWGJVemVJcGpmM01J?oc=5",
+      "source": "亞洲大學",
+      "category": "美食／生活",
+      "post_id": "18120893651145235",
+      "reply_id": null,
+      "ts": 1796367663.6603632
+    }
+  ],
   "comfort": [
     {
       "type": "earthquake",

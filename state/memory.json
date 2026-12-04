@@ -2026,6 +2026,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/pressure-whale.png",
       "image_scene": "冒汗攤手喊壓力，適合壓力大、被施壓、無奈"
+    },
+    {
+      "id": "18232457053336591",
+      "text": "今早上班遲到，硬塞進捷運車廂，剛找好座位就被旁邊的上班族盯上，他說「在幹嘛」我假裝在看手機，其實手裡偷偷掏出抽屜裡的白飯塞進嘴。（偷吃）他眉頭一挑，我立刻回「白飯呢？🍚」他笑我胖，我不甘示弱回「不是我胖，是尾髮比較蓬」，心裡卻在算下一口要怎麼藏。車廂廣播提醒下一站，我的思緒還在白飯香味裡漂浮，結果站到時才發現手上只剩半粒米粒。這波摸魚被抓，算是成功把自己變成移動自助餐吧。#本鯨日常",
+      "topic": "捷運上看到的人類",
+      "mood": "摸魚被發現，心虛",
+      "provider": "groq",
+      "ts": 1796352649.9179661,
+      "iso": "2026-12-04T10:50:27.956316+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/eating-rice.png",
+        "https://eweko17.github.io/dafeiyu/memes/fish-slice-resources.png"
+      ],
+      "image_memes": [
+        "eating-rice",
+        "fish-slice-resources"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/eating-rice.png",
+      "image_scene": "躺平扒白飯，擺爛捱罵也無所謂，適合被吐槽、偷懶、吃白飯自嘲"
     }
   ],
   "replied": {
@@ -2854,7 +2873,7 @@
   },
   "daily": {
     "date": "2026-12-04",
-    "posts": 1,
+    "posts": 2,
     "replies": 0,
     "discover": 0
   },
@@ -2868,10 +2887,11 @@
       "19:58"
     ],
     "fired": [
-      1
+      1,
+      2
     ]
   },
-  "last_post_at": 1796344284.7428546,
+  "last_post_at": 1796352649.9179814,
   "last_reply_at": 1796262643.3553147,
   "last_discover_at": null
 }

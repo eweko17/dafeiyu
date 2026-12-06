@@ -2181,6 +2181,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
       "image_scene": "白飯裝到滿出來，適合開飯、吃飽、一碗不夠"
+    },
+    {
+      "id": "18474053851141253",
+      "text": "早上電梯裡，剛跟同事說完白飯呢，旁邊的資深姐忽然指著我的背說『你這肥鯨』。我先愣了一下，然後假笑說『不是我胖，是尾巴比較蓬』，心裡暗暗想把白飯塞進嘴。結果她笑得更開，我只好把手裡的麥克杯當作盾牌，暗自記下：下次要先把飯藏好。（甩尾巴）#本鯨日常",
+      "topic": "被叫胖的應對方式",
+      "mood": "莫名有點 emo",
+      "provider": "groq",
+      "ts": 1796515863.240874,
+      "iso": "2026-12-06T08:10:36.645456+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/eating-rice.png",
+        "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png"
+      ],
+      "image_memes": [
+        "eating-rice",
+        "bowl-empty"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/eating-rice.png",
+      "image_scene": "躺平扒白飯，擺爛捱罵也無所謂，適合被吐槽、偷懶、吃白飯自嘲"
     }
   ],
   "replied": {
@@ -3022,9 +3041,9 @@
     }
   },
   "daily": {
-    "date": "2026-12-05",
-    "posts": 5,
-    "replies": 2,
+    "date": "2026-12-06",
+    "posts": 1,
+    "replies": 0,
     "discover": 0
   },
   "schedule": {
@@ -3036,9 +3055,11 @@
       "18:44",
       "21:25"
     ],
-    "fired": []
+    "fired": [
+      1
+    ]
   },
-  "last_post_at": 1796478044.9697664,
+  "last_post_at": 1796515863.2408898,
   "last_reply_at": 1796508636.6068761,
   "last_discover_at": null
 }

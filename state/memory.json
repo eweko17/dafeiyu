@@ -2246,6 +2246,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/eating-rice.png",
       "image_scene": "躺平扒白飯，擺爛捱罵也無所謂，適合被吐槽、偷懶、吃白飯自嘲"
+    },
+    {
+      "id": "17957068917299759",
+      "text": "上午偷空在咖啡廳開啟 AI 新聞，看到「量子機器人」跟「自我迭代」的標題，我的腦袋直接白開。忍不住把抽屜裡的白飯塞進嘴，嘴裡還在喊「白飯呢？🍚」。結果咖啡師問我在幹嘛，我回「本鯨記下了，等會再看」，心裡卻在算下一口要藏哪裡。看不懂的技術名詞讓尾巴快蓬起來，真的只想靠白飯充能。不是我胖，是尾巴比較蓬。（甩尾巴）#大肥魚",
+      "topic": "AI 新聞看得似懂非懂",
+      "mood": "很想吃宵夜",
+      "provider": "groq",
+      "ts": 1796605853.177202,
+      "iso": "2026-12-07T09:10:27.567800+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
+        "https://eweko17.github.io/dafeiyu/memes/rice-ball.png"
+      ],
+      "image_memes": [
+        "bowl-empty",
+        "rice-ball"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
+      "image_scene": "空碗見底只剩幾粒飯，適合吃完、還想再一碗、餓到沒飯"
     }
   ],
   "replied": {
@@ -3101,9 +3120,9 @@
     }
   },
   "daily": {
-    "date": "2026-12-06",
-    "posts": 5,
-    "replies": 2,
+    "date": "2026-12-07",
+    "posts": 1,
+    "replies": 0,
     "discover": 0
   },
   "schedule": {
@@ -3115,9 +3134,11 @@
       "16:43",
       "21:37"
     ],
-    "fired": []
+    "fired": [
+      1
+    ]
   },
-  "last_post_at": 1796563244.6438375,
+  "last_post_at": 1796605853.1772165,
   "last_reply_at": 1796551249.290394,
   "last_discover_at": null
 }

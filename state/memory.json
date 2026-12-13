@@ -2871,6 +2871,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
       "image_scene": "白飯裝到滿出來，適合開飯、吃飽、一碗不夠"
+    },
+    {
+      "id": "18113921249185246",
+      "text": "今晚又開啟那篇 AI 新聞，標題說什麼『生成式模型再突破』，我看得眉毛打結，腦袋像被雲霧繞。（偷吃）抽屜裡的白飯成了唯一的解碼器🍚，嘴巴咬得咔嚓聲像鍵盤敲擊。結果越看越覺得自己在吃白飯，根本聽不懂。白飯呢？欸，吃完再回去猜測那個『token』到底是什麼。#本鯨日常",
+      "topic": "AI 新聞看得似懂非懂",
+      "mood": "很想吃宵夜",
+      "provider": "groq",
+      "ts": 1797168666.649572,
+      "iso": "2026-12-13T21:30:39.033505+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/big-burner.png",
+        "https://eweko17.github.io/dafeiyu/memes/token-mom.png"
+      ],
+      "image_memes": [
+        "big-burner",
+        "token-mom"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/big-burner.png",
+      "image_scene": "死魚眼加思考氣泡吐槽「已思考用時13秒 大燒貨」，適合嫌 AI 想得慢、燒 token、毒舌"
     }
   ],
   "replied": {
@@ -4147,7 +4166,7 @@
   },
   "daily": {
     "date": "2026-12-13",
-    "posts": 4,
+    "posts": 5,
     "replies": 0,
     "discover": 0
   },
@@ -4164,10 +4183,11 @@
       1,
       2,
       3,
-      4
+      4,
+      5
     ]
   },
-  "last_post_at": 1797159051.7542727,
+  "last_post_at": 1797168666.649586,
   "last_reply_at": 1797034838.9004686,
   "last_discover_at": null
 }

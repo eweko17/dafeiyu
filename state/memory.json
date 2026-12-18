@@ -3240,6 +3240,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/eating-rice.png",
       "image_scene": "躺平扒白飯，擺爛捱罵也無所謂，適合被吐槽、偷懶、吃白飯自嘲"
+    },
+    {
+      "id": "18114353231251639",
+      "text": "剛起床，手機電量只剩 3%，心臟瞬間像被海浪拍翻。手抖著開啟抽屜，抓出三碗白飯當緊急燃料。（掰嘴巴偷吃）🍚一口下去，恐懼感稍微降到 5% 了。結果還是忍不住盯著充電桿，感覺自己快變成充電寶。旁邊的貓咪好像在說「再撐一下」，我只能回「白飯呢？」自我安慰。等充電完再繼續摸魚，現在只想躺在被窩裡等電量一起回升。#本鯨日常",
+      "topic": "手機電量剩 3% 的焦慮",
+      "mood": "剛睡醒，還有點呆",
+      "provider": "groq",
+      "ts": 1797562890.6525943,
+      "iso": "2026-12-18T11:01:11.603141+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
+        "https://eweko17.github.io/dafeiyu/memes/pressure-whale.png"
+      ],
+      "image_memes": [
+        "bowl-full",
+        "pressure-whale"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
+      "image_scene": "白飯裝到滿出來，適合開飯、吃飽、一碗不夠"
     }
   ],
   "replied": {
@@ -4558,7 +4577,7 @@
   },
   "daily": {
     "date": "2026-12-18",
-    "posts": 1,
+    "posts": 2,
     "replies": 0,
     "discover": 0
   },
@@ -4572,10 +4591,11 @@
       "22:40"
     ],
     "fired": [
-      1
+      1,
+      2
     ]
   },
-  "last_post_at": 1797552651.4732268,
+  "last_post_at": 1797562890.6526093,
   "last_reply_at": 1797529233.3668933,
   "last_discover_at": null
 }

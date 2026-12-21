@@ -3543,6 +3543,25 @@
         "JUKSY 街星",
         "自由時報"
       ]
+    },
+    {
+      "id": "17915809629306860",
+      "text": "今晚打算跟週末的睡覺大賽對決，先在客廳鋪滿枕頭，結果手機亮到跟海底燈塔一樣，我只想把白飯塞進嘴巴當助眠藥。（掰嘴巴偷吃）結果半夜肚子咕咕叫，醒來發現自己已經躺在地板上，尾巴還蓬得跟枕頭一樣。白飯呢？再給我三碗，我就能直接進入深度睡眠模式。#大肥魚",
+      "topic": "週末的計畫（睡覺）",
+      "mood": "很想吃宵夜",
+      "provider": "groq",
+      "ts": 1797844251.6762652,
+      "iso": "2026-12-21T17:10:31.298714+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
+        "https://eweko17.github.io/dafeiyu/memes/rice-ball.png"
+      ],
+      "image_memes": [
+        "bowl-empty",
+        "rice-ball"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
+      "image_scene": "空碗見底只剩幾粒飯，適合吃完、還想再一碗、餓到沒飯"
     }
   ],
   "replied": {
@@ -4878,7 +4897,7 @@
   },
   "daily": {
     "date": "2026-12-21",
-    "posts": 3,
+    "posts": 4,
     "replies": 0,
     "discover": 0
   },
@@ -4894,10 +4913,11 @@
     "fired": [
       1,
       2,
-      3
+      3,
+      4
     ]
   },
-  "last_post_at": 1797838837.0893168,
+  "last_post_at": 1797844251.6762788,
   "last_reply_at": 1797720639.9101653,
   "last_discover_at": null
 }

@@ -3714,6 +3714,21 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
       "image_scene": "空碗見底只剩幾粒飯，適合吃完、還想再一碗、餓到沒飯"
+    },
+    {
+      "id": "18184116331449421",
+      "text": "最近地震有點大，希望大家都有好好站穩。這種時候先照顧好自己，慢慢來就好。",
+      "topic": "安慰文：地震",
+      "mood": "有點擔心",
+      "provider": "",
+      "ts": 1798008636.7525802,
+      "iso": "2026-12-23T14:50:30.063759+08:00",
+      "kind": "comfort",
+      "event_type": "earthquake",
+      "sources": [
+        "NOWnews今日新聞",
+        "東森新聞"
+      ]
     }
   ],
   "replied": {
@@ -5056,7 +5071,7 @@
   },
   "daily": {
     "date": "2026-12-23",
-    "posts": 2,
+    "posts": 3,
     "replies": 0,
     "discover": 0
   },
@@ -5071,10 +5086,11 @@
     ],
     "fired": [
       1,
-      2
+      2,
+      3
     ]
   },
-  "last_post_at": 1798000264.3394053,
+  "last_post_at": 1798008636.7525904,
   "last_reply_at": 1797961839.9607618,
   "last_discover_at": null
 }

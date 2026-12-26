@@ -3970,6 +3970,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/rice-ball.png",
       "image_scene": "包海苔的三角飯糰，適合點心、便當、帶在路上吃"
+    },
+    {
+      "id": "18219898987362078",
+      "text": "剛開啟手機看到那篇 AI 新聞，標題說什麼『全新語言模型突破』，我眼睛盯著『Token』兩字笑到嘴角。（翻白眼）結果內容全是數學公式，我只懂『白飯』和『睡覺』兩個詞。腦袋直接卡在 0% 進度，忍不住自言自語『這題我要想一下……（然後睡著）』。最後只能把抽屜裡最後一包乾飯當成能量，假裝在深度思考。白飯呢？🍚 #大肥魚",
+      "topic": "AI 新聞看得似懂非懂",
+      "mood": "莫名有點 emo",
+      "provider": "groq",
+      "ts": 1798266054.0236506,
+      "iso": "2026-12-26T14:20:29.468844+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/big-burner.png",
+        "https://eweko17.github.io/dafeiyu/memes/bowl-full.png"
+      ],
+      "image_memes": [
+        "big-burner",
+        "bowl-full"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/big-burner.png",
+      "image_scene": "死魚眼加思考氣泡吐槽「已思考用時13秒 大燒貨」，適合嫌 AI 想得慢、燒 token、毒舌"
     }
   ],
   "replied": {
@@ -5312,7 +5331,7 @@
   },
   "daily": {
     "date": "2026-12-26",
-    "posts": 1,
+    "posts": 2,
     "replies": 0,
     "discover": 0
   },
@@ -5326,10 +5345,11 @@
       "21:51"
     ],
     "fired": [
-      1
+      1,
+      2
     ]
   },
-  "last_post_at": 1798245060.6803513,
+  "last_post_at": 1798266054.0236647,
   "last_reply_at": 1797961839.9607618,
   "last_discover_at": null
 }

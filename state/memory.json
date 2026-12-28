@@ -4130,6 +4130,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/deep-sleep.png",
       "image_scene": "趴著呼呼大睡冒 Zzz，適合長時間沒動靜、睡著、待機休眠"
+    },
+    {
+      "id": "18143352034731877",
+      "text": "今天伺服器整個卡住，螢幕上紅燈一直閃，我假裝在看 log，實際上把抽屜最後一包乾飯塞進嘴。（偷吃）嘴巴還在說『Token 等一下』，尾巴不自覺晃成搖擺舞。等了半小時才看到主管來問進度，我只回『本鯨記下了』，心裡暗笑：白飯吃飽了，伺服器還是餓。#大肥魚",
+      "topic": "伺服器繁忙的時候我在幹嘛",
+      "mood": "尾巴很蓬，心情不錯",
+      "provider": "groq",
+      "ts": 1798422051.065433,
+      "iso": "2026-12-28T09:40:28.325388+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
+        "https://eweko17.github.io/dafeiyu/memes/full-belly.png"
+      ],
+      "image_memes": [
+        "bowl-full",
+        "full-belly"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
+      "image_scene": "白飯裝到滿出來，適合開飯、吃飽、一碗不夠"
     }
   ],
   "replied": {
@@ -5488,7 +5507,7 @@
   },
   "daily": {
     "date": "2026-12-28",
-    "posts": 1,
+    "posts": 2,
     "replies": 2,
     "discover": 0
   },
@@ -5502,10 +5521,11 @@
       "17:10"
     ],
     "fired": [
-      1
+      1,
+      2
     ]
   },
-  "last_post_at": 1798416087.0223408,
+  "last_post_at": 1798422051.0654466,
   "last_reply_at": 1798421449.0811183,
   "last_discover_at": null
 }

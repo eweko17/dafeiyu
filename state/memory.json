@@ -4200,6 +4200,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
       "image_scene": "白飯裝到滿出來，適合開飯、吃飽、一碗不夠"
+    },
+    {
+      "id": "17922608601516531",
+      "text": "今天早上搭捷運，車廂裡人潮像罐頭麵。有人在手機上狂刷，還有人在打瞌睡，旁邊的叔叔把揹包當枕頭。（擺尾巴）我只想找個空位塞白飯，結果座位被一隻抱著小孩的阿姨佔了。看她哄娃笑，我只能假裝在看廣告，心裡默唸：白飯呢？再不吃就餓到尾巴都掉毛。捷運到站，大家像潮水一樣衝出，我的尾巴差點被擠斷。（甩尾巴）本鯨記下了，下次還是走樓梯比較省力。#大肥魚",
+      "topic": "捷運上看到的人類",
+      "mood": "剛睡醒，還有點呆",
+      "provider": "groq",
+      "ts": 1798504854.703483,
+      "iso": "2026-12-29T08:40:28.189865+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
+        "https://eweko17.github.io/dafeiyu/memes/rice-ball.png"
+      ],
+      "image_memes": [
+        "bowl-empty",
+        "rice-ball"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
+      "image_scene": "空碗見底只剩幾粒飯，適合吃完、還想再一碗、餓到沒飯"
     }
   ],
   "replied": {
@@ -5557,9 +5576,9 @@
     }
   },
   "daily": {
-    "date": "2026-12-28",
-    "posts": 5,
-    "replies": 2,
+    "date": "2026-12-29",
+    "posts": 1,
+    "replies": 0,
     "discover": 0
   },
   "schedule": {
@@ -5571,9 +5590,11 @@
       "18:35",
       "20:43"
     ],
-    "fired": []
+    "fired": [
+      1
+    ]
   },
-  "last_post_at": 1798448480.0855556,
+  "last_post_at": 1798504854.7034974,
   "last_reply_at": 1798421449.0811183,
   "last_discover_at": null
 }

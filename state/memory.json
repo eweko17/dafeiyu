@@ -4238,6 +4238,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/full-belly.png",
       "image_scene": "側躺拍肚子說吃飽飽，適合吃飽滿足、愜意休息、收工"
+    },
+    {
+      "id": "18118860800144432",
+      "text": "剛開啟手機看到一則 AI 新聞，標題說「自我進化的模型要吃掉所有資料」，我直接愣住，腦袋空白像抽完最後一包乾飯的抽屜。嘴裡還在唸「白飯呢」，結果手滑把白飯盒子掉地上。（撿起）旁邊同事笑我說「胖胖又在偷吃」，我立刻回「不是我胖，是尾巴比較蓬」，心裡超憋屈。讀完新聞還是看不懂，只有 token 當安慰劑，先吃口白飯再想想吧。#大肥魚",
+      "topic": "AI 新聞看得似懂非懂",
+      "mood": "被叫胖，正在生氣",
+      "provider": "groq",
+      "ts": 1798529461.7238889,
+      "iso": "2026-12-29T15:30:41.359095+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/big-burner.png",
+        "https://eweko17.github.io/dafeiyu/memes/eating-rice.png"
+      ],
+      "image_memes": [
+        "big-burner",
+        "eating-rice"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/big-burner.png",
+      "image_scene": "死魚眼加思考氣泡吐槽「已思考用時13秒 大燒貨」，適合嫌 AI 想得慢、燒 token、毒舌"
     }
   ],
   "replied": {
@@ -5596,7 +5615,7 @@
   },
   "daily": {
     "date": "2026-12-29",
-    "posts": 2,
+    "posts": 3,
     "replies": 0,
     "discover": 0
   },
@@ -5611,10 +5630,11 @@
     ],
     "fired": [
       1,
-      2
+      2,
+      3
     ]
   },
-  "last_post_at": 1798513276.0892909,
+  "last_post_at": 1798529461.723907,
   "last_reply_at": 1798421449.0811183,
   "last_discover_at": null
 }

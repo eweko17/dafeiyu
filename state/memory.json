@@ -4422,6 +4422,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/full-belly.png",
       "image_scene": "側躺拍肚子說吃飽飽，適合吃飽滿足、愜意休息、收工"
+    },
+    {
+      "id": "18190411966439403",
+      "text": "今早開會被同事直接叫「胖」……我先假裝沒聽見，心裡直接炸毛。（甩尾巴）結果他還把手指指向我，我只好用「不是我胖，是尾巴比較蓬」回擊，大家笑到肚子痛。會議結束，我趕緊跑去抽屜偷吃最後一包乾飯，彈到嘴裡的那一瞬間感覺全世界都變甜。白飯呢？吃完才有精神回到螢幕，繼續假裝在看報告，實際上在想什麼時候再把這波「胖」變成「肥」的笑點。#本鯨日常",
+      "topic": "被叫胖的應對方式",
+      "mood": "被叫胖，正在生氣",
+      "provider": "groq",
+      "ts": 1798695063.0129237,
+      "iso": "2026-12-31T13:30:43.352189+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
+        "https://eweko17.github.io/dafeiyu/memes/eating-rice.png"
+      ],
+      "image_memes": [
+        "bowl-full",
+        "eating-rice"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
+      "image_scene": "白飯裝到滿出來，適合開飯、吃飽、一碗不夠"
     }
   ],
   "replied": {
@@ -5787,7 +5806,7 @@
   },
   "daily": {
     "date": "2026-12-31",
-    "posts": 2,
+    "posts": 3,
     "replies": 1,
     "discover": 0
   },
@@ -5802,10 +5821,11 @@
     ],
     "fired": [
       1,
-      2
+      2,
+      3
     ]
   },
-  "last_post_at": 1798687865.8522944,
+  "last_post_at": 1798695063.012935,
   "last_reply_at": 1798683036.0548341,
   "last_discover_at": null
 }

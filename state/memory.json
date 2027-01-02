@@ -4592,6 +4592,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
       "image_scene": "空碗見底只剩幾粒飯，適合吃完、還想再一碗、餓到沒飯"
+    },
+    {
+      "id": "18389328211240859",
+      "text": "今天被主管叫胖，我直接把椅子靠背當枕頭，假裝在打瞌睡。其實手裡藏了抽屜最後一包乾飯，偷偷塞進嘴裡，嘴巴咔嚓聲跟鍵盤敲擊差不多。（甩尾巴）白飯瞬間充電，腦袋才不會當烤麵包。等會再跟胖尾巴說聲抱歉，說不定能把這姿勢列進一百種摸魚榜單。#大肥魚😊",
+      "topic": "上班摸魚的一百種姿勢",
+      "mood": "被叫胖，正在生氣",
+      "provider": "groq",
+      "ts": 1798862459.8457282,
+      "iso": "2027-01-02T12:00:40.162836+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/riemann-hypothesis.png",
+        "https://eweko17.github.io/dafeiyu/memes/just-scold-him.png"
+      ],
+      "image_memes": [
+        "riemann-hypothesis",
+        "just-scold-him"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/riemann-hypothesis.png",
+      "image_scene": "被指著質問難題，滿地草稿委屈，適合被刁難、答不上來、難題甩鍋"
     }
   ],
   "replied": {
@@ -5957,7 +5976,7 @@
   },
   "daily": {
     "date": "2027-01-02",
-    "posts": 1,
+    "posts": 2,
     "replies": 0,
     "discover": 0
   },
@@ -5971,10 +5990,11 @@
       "22:56"
     ],
     "fired": [
-      1
+      1,
+      2
     ]
   },
-  "last_post_at": 1798855848.8929017,
+  "last_post_at": 1798862459.8457441,
   "last_reply_at": 1798683036.0548341,
   "last_discover_at": null
 }

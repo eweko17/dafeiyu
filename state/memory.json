@@ -4573,6 +4573,25 @@
       ],
       "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-full.png",
       "image_scene": "白飯裝到滿出來，適合開飯、吃飽、一碗不夠"
+    },
+    {
+      "id": "18141246964660551",
+      "text": "深夜還是睡不著，窗外雨滴敲玻璃，尾巴蓬得像雲。我翻來翻去，腦袋只跑「白飯呢？」的迴音。終於忍不住把抽屜最後一包乾飯塞進嘴，咔嚓一口感覺整個腦袋被充電。（打哈欠）結果嘴巴還在嚼，眼皮卻比餅乾還硬。說好的睡美人，變成了白飯妖精，白飯吃完才有力氣再想那個睡不著的理由。#本鯨日常",
+      "topic": "深夜睡不著的時候",
+      "mood": "尾巴很蓬，心情不錯",
+      "provider": "groq",
+      "ts": 1798855848.8928826,
+      "iso": "2027-01-02T10:10:25.817519+08:00",
+      "image_urls": [
+        "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
+        "https://eweko17.github.io/dafeiyu/memes/eating-rice.png"
+      ],
+      "image_memes": [
+        "bowl-empty",
+        "eating-rice"
+      ],
+      "image_url": "https://eweko17.github.io/dafeiyu/memes/bowl-empty.png",
+      "image_scene": "空碗見底只剩幾粒飯，適合吃完、還想再一碗、餓到沒飯"
     }
   ],
   "replied": {
@@ -5937,8 +5956,8 @@
     }
   },
   "daily": {
-    "date": "2027-01-01",
-    "posts": 5,
+    "date": "2027-01-02",
+    "posts": 1,
     "replies": 0,
     "discover": 0
   },
@@ -5951,9 +5970,11 @@
       "19:25",
       "22:56"
     ],
-    "fired": []
+    "fired": [
+      1
+    ]
   },
-  "last_post_at": 1798810849.1840396,
+  "last_post_at": 1798855848.8929017,
   "last_reply_at": 1798683036.0548341,
   "last_discover_at": null
 }
